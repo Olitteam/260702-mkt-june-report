@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>슬룸 마케팅 1팀 · 6월 결산 보고</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f4f1;--card:#ffffff;--card2:#f2f1ee;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.15);
+  --ink:#1a1a1a;--ink2:#4a4a4a;--ink3:#888888;
+  --v1:#2563eb;--v1bg:rgba(37,99,235,0.06);
+  --v2:#16a34a;--v2bg:rgba(22,163,74,0.06);
+  --done:#16a34a;--warn:#d97706;--warnbg:rgba(217,119,6,0.07);
+  --block:#dc2626;--blockbg:rgba(220,38,38,0.06);
+  --think:#7c3aed;--thinkbg:rgba(124,58,237,0.06);
+  --accent:#facc15;
+}
+html{font-size:14px}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+.mono{font-variant-numeric:tabular-nums}
+.hdr{background:var(--ink);padding:32px 56px 28px;display:flex;justify-content:space-between;align-items:flex-end}
+.hdr-tag{font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,0.35);text-transform:uppercase;margin-bottom:8px}
+.hdr-title{font-size:23px;font-weight:900;color:#fff;letter-spacing:-.02em}
+.hdr-title em{color:var(--accent);font-style:normal}
+.hdr-right{text-align:right}
+.hdr-week{font-size:13px;font-weight:500;color:rgba(255,255,255,0.7);margin-bottom:4px}
+.hdr-meta{font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6}
+.wrap{max-width:1160px;margin:0 auto;padding:40px 48px 100px}
+.sec{margin-bottom:46px}
+.sec-hdr{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--border2)}
+.sec-num{font-size:11px;font-weight:500;color:var(--ink3);letter-spacing:.04em}
+.sec-title{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sec-title small{font-size:12px;font-weight:600;color:var(--ink3);margin-left:8px}
+.hero{background:var(--ink);border-radius:16px;padding:32px 40px 28px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;top:-40%;right:-6%;width:340px;height:340px;background:radial-gradient(circle,rgba(250,204,21,0.14),transparent 68%);pointer-events:none}
+.hero-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:6px;position:relative}
+.hero-headline{font-size:15px;color:rgba(255,255,255,0.8);margin-bottom:22px;position:relative}
+.hero-headline b{color:var(--accent);font-weight:800}
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;position:relative}
+.hero-cell{background:var(--ink);padding:18px 20px}
+.hero-cell.feat{background:linear-gradient(145deg,rgba(22,163,74,0.22),rgba(26,26,26,0.4))}
+.hero-cell .lbl{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:8px}
+.hero-cell .val{font-size:26px;font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1}
+.hero-cell.feat .val{font-size:30px}
+.hero-cell .val em{font-style:normal;color:var(--accent)}
+.hero-cell .sub{font-size:11px;margin-top:7px;font-weight:600}
+.up{color:#4ade80}.down{color:#f87171}.flat{color:rgba(255,255,255,0.55)}
+.hero-note{margin-top:16px;font-size:11.5px;color:rgba(255,255,255,0.45);line-height:1.7;position:relative}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi-mini-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.kpi-mini-label{font-size:12px;margin-bottom:2px}
+.kpi-mini-divider{height:1px;background:var(--border);margin:9px 0}
+.kpi-mini-val{font-size:20px;font-weight:900;letter-spacing:-.01em}
+.tbl-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+table.goal-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.goal-tbl th,.goal-tbl td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+.goal-tbl thead th{background:var(--card2);font-weight:700;color:var(--ink2);font-size:11.5px;border-bottom:1px solid var(--border2)}
+.goal-tbl tbody tr:last-child td{border-bottom:none}
+.g-rev{color:var(--v1)}.g-ci{color:var(--done)}
+.tbl-cap{padding:9px 18px;font-size:11px;color:var(--ink3);background:var(--card2);border-top:1px solid var(--border);white-space:normal;line-height:1.6}
+.pos{color:var(--done);font-weight:700}.neg{color:var(--block);font-weight:700}
+.goal-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 0;margin-bottom:14px}
+.goal-item{padding:15px 22px;border-bottom:1px solid var(--border)}
+.goal-item:last-child{border-bottom:none}
+.goal-item-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:12px;flex-wrap:wrap}
+.goal-name{font-size:13.5px;font-weight:800}
+.goal-name .tagx{font-size:10px;font-weight:700;padding:1px 7px;border-radius:4px;margin-left:8px;vertical-align:middle}
+.goal-fig{font-size:12px;color:var(--ink2)}
+.goal-fig b{font-weight:800;color:var(--ink)}
+.goal-track{height:22px;background:var(--card2);border-radius:6px;position:relative;overflow:hidden}
+.goal-fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;font-size:11px;font-weight:800;color:#fff;min-width:44px}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px 26px 18px}
+.bar-chart{display:flex;align-items:flex-end;gap:26px;height:210px;padding:0 8px;border-bottom:2px solid var(--border2)}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar-val{font-size:12px;font-weight:800;margin-bottom:6px}
+.bar-ci{font-size:10.5px;font-weight:700;color:var(--done);margin-bottom:3px}
+.bar{width:100%;max-width:66px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--v1),rgba(37,99,235,0.5));position:relative}
+.bar-x{display:flex;gap:26px;padding:10px 8px 0}
+.bar-x span{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--ink2)}
+.insight{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px 0;margin-bottom:14px}
+.insight-row{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:flex-start}
+.insight-row:last-child{border-bottom:none}
+.ins-icon{flex-shrink:0;width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff}
+.ins-body{font-size:12.5px;color:var(--ink2);line-height:1.7}
+.ins-body strong{color:var(--ink);font-weight:700}
+.ins-body .hl{color:var(--done);font-weight:700}.ins-body .hlr{color:var(--block);font-weight:700}
+.ins-title{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.ins-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.ins-list li{font-size:12.5px;color:var(--ink2);line-height:1.6;display:flex;gap:8px;align-items:baseline}
+.ins-list li::before{content:"·";color:var(--ink3);font-weight:900;flex-shrink:0}
+.ins-list li.sub{margin-left:16px}
+.ins-list li.sub::before{content:"–";color:var(--ink3);font-weight:600}
+.ins-list li strong{color:var(--ink);font-weight:700}
+.ins-list li .hl{color:var(--done);font-weight:700}.ins-list li .hlr{color:var(--block);font-weight:700}
+.next-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.next-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 22px}
+.next-card h4{font-size:13px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.next-card .chip{font-size:10px;font-weight:800;padding:2px 8px;border-radius:5px}
+.next-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.next-list li{font-size:12.5px;color:var(--ink2);line-height:1.65;display:flex;gap:9px;align-items:baseline}
+.next-list li::before{content:"→";color:var(--ink3);font-weight:800;flex-shrink:0}
+.next-list li strong{color:var(--ink);font-weight:700}
+@media (max-width:820px){
+  .hdr{padding:24px 24px 20px;flex-direction:column;align-items:flex-start;gap:14px}
+  .hdr-right{text-align:left}
+  .wrap{padding:28px 20px 80px}
+  .hero{padding:24px 22px}
+  .hero-grid{grid-template-columns:1fr 1fr}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .next-grid{grid-template-columns:1fr}
+  .bar-chart{gap:12px}.bar-x{gap:12px}
+  .tbl-wrap{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="hdr-tag">SLOOM · MARKETING TEAM 1 · BUILDING</div>
+    <div class="hdr-title">6월 <em>월간 결산</em> 보고</div>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-week">2026. 06. 01 – 06. 30</div>
+    <div class="hdr-meta">마케팅 1팀 · 빌딩기 결산<br>목베개 · 허편케V2 · 팔꿈치 · 골반</div>
+  </div>
+</div>
+<div class="wrap">
+
+  <!-- ═══ 1. 결산 요약 ═══ -->
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-num">01</span>
+      <span class="sec-title">6월 결산 요약 <small>빌딩기 · 공헌이익 중심</small></span>
+    </div>
+    <div class="hero">
+      <div class="hero-eyebrow">June 2026 · Building Phase Result</div>
+      <div class="hero-headline">공헌이익 목표 7,000만 대비 <b>1억 525만 · 150% 초과 달성</b> — 빌딩기 최소선을 넘어 목표선을 돌파</div>
+      <div class="hero-grid">
+        <div class="hero-cell feat">
+          <div class="lbl">공헌이익 (실적)</div>
+          <div class="val mono">1억 525<em>만</em></div>
+          <div class="sub up">▲ 목표 7,000만 대비 150%</div>
+        </div>
+        <div class="hero-cell">
+          <div class="lbl">매체 매출</div>
+          <div class="val mono">5.70<em>억</em></div>
+          <div class="sub flat">4개 제품 합산</div>
+        </div>
+        <div class="hero-cell">
+          <div class="lbl">광고비</div>
+          <div class="val mono">3.12<em>억</em></div>
+          <div class="sub down">▼ 목표 3.46억 대비 90%</div>
+        </div>
+        <div class="hero-cell">
+          <div class="lbl">공헌율</div>
+          <div class="val mono">18<em>%</em></div>
+          <div class="sub up">▲ 5월 대비 개선</div>
+        </div>
+      </div>
+      <ul class="hero-note" style="list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:8px">
+        <li style="display:flex;gap:8px;align-items:baseline"><span style="flex-shrink:0;color:rgba(255,255,255,0.4);font-weight:900">·</span><span><strong style="color:#fff">팔꿈치 신제품 부스팅 전략이 워킹(CI 280%)</strong>하며 목베개(154%)와 함께 전체 CI를 견인</span></li>
+        <li style="display:flex;gap:8px;align-items:baseline"><span style="flex-shrink:0;color:rgba(255,255,255,0.4);font-weight:900">·</span><span>허편케V2(40%)는 미달했으나 <strong style="color:#fff">골반은 흑자 전환 마감</strong> · <strong style="color:#fff">주차별 매출·공헌이익이 1주 1.05억에서 4주 1.62억으로 꾸준히 우상향</strong>하며 빌딩기 성장 곡선을 그림</span></li>
+        <li style="display:flex;gap:8px;align-items:baseline"><span style="flex-shrink:0;color:rgba(255,255,255,0.4);font-weight:900">·</span><span>매체는 <strong style="color:#fff">GFA를 5월 대비 +13% 증액하고도 ROAS가 231%로 상승</strong>하며 회수가 워킹</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══ 2. 목표 대비 달성 (KR1) ═══ -->
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-num">02</span>
+      <span class="sec-title">목표 대비 달성 <small>OKR KR1 · 제품별 공헌이익</small></span>
+    </div>
+    <div class="goal-card">
+      <div class="goal-item">
+        <div class="goal-item-top">
+          <div class="goal-name">팔꿈치마사지기 <span class="tagx" style="background:var(--v2bg);color:var(--done)">스트레치 초과</span></div>
+          <div class="goal-fig">CI <b>2,524만</b> / 목표 900만 · <b style="color:var(--done)">280%</b></div>
+        </div>
+        <div class="goal-track"><div class="goal-fill" style="width:100%;background:var(--done)">280%</div></div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-item-top">
+          <div class="goal-name">목베개 <span class="tagx" style="background:var(--v2bg);color:var(--done)">초과 달성</span></div>
+          <div class="goal-fig">CI <b>7,386만</b> / 목표 4,800만 · <b style="color:var(--done)">154%</b></div>
+        </div>
+        <div class="goal-track"><div class="goal-fill" style="width:100%;background:var(--done)">154%</div></div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-item-top">
+          <div class="goal-name">허리편한케어V2 <span class="tagx" style="background:var(--warnbg);color:var(--warn)">미달</span></div>
+          <div class="goal-fig">CI <b>606만</b> / 목표 1,500만 · <b style="color:var(--warn)">40%</b></div>
+        </div>
+        <div class="goal-track"><div class="goal-fill" style="width:40%;background:var(--warn)">40%</div></div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-item-top">
+          <div class="goal-name">골반마사지기 <span class="tagx" style="background:var(--v2bg);color:var(--done)">흑자전환 달성</span></div>
+          <div class="goal-fig">CI <b style="color:var(--done)">+10만</b> / 목표 +652만 · <b style="color:var(--done)">흑자 전환 마감</b></div>
+        </div>
+        <div class="goal-track"><div class="goal-fill" style="width:8%;background:var(--done);color:#fff;padding-left:9px;justify-content:flex-start">흑자</div></div>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="goal-tbl">
+        <thead>
+          <tr>
+            <th style="text-align:left">제품</th>
+            <th class="th-sub g-rev">매출</th>
+            <th class="th-sub">매출 목표</th>
+            <th class="th-sub">달성율</th>
+            <th class="th-sub g-ci">공헌이익</th>
+            <th class="th-sub">CI 목표</th>
+            <th class="th-sub">CI 달성</th>
+            <th class="th-sub">공헌율</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:left;font-weight:700">목베개</td>
+            <td class="mono">3.25억</td><td class="mono" style="color:var(--ink3)">4.0억</td><td class="mono">81%</td>
+            <td class="mono" style="font-weight:700">7,386만</td><td class="mono" style="color:var(--ink3)">4,800만</td>
+            <td class="pos">154%</td><td class="mono">23%</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">허편케V2</td>
+            <td class="mono">0.45억</td><td class="mono" style="color:var(--ink3)">1.5억</td><td class="mono">30%</td>
+            <td class="mono" style="font-weight:700">606만</td><td class="mono" style="color:var(--ink3)">1,500만</td>
+            <td style="color:var(--warn);font-weight:700">40%</td><td class="mono">14%</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">팔꿈치</td>
+            <td class="mono">1.22억</td><td class="mono" style="color:var(--ink3)">0.9억</td><td class="pos">135%</td>
+            <td class="mono" style="font-weight:700">2,524만</td><td class="mono" style="color:var(--ink3)">900만</td>
+            <td class="pos">280%</td><td class="mono">21%</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">골반 <span style="font-size:10px;color:var(--ink3);font-weight:500">6/16 인계</span></td>
+            <td class="mono">0.79억</td><td class="mono" style="color:var(--ink3)">3.1억</td><td class="mono">26%</td>
+            <td class="mono pos">+10만</td><td class="mono" style="color:var(--ink3)">+652만</td>
+            <td class="pos">흑자 전환</td><td class="mono">2%</td>
+          </tr>
+          <tr style="background:var(--v2bg)">
+            <td style="text-align:left;font-weight:800">합계</td>
+            <td class="mono" style="font-weight:800">5.70억</td><td class="mono" style="font-weight:700;color:var(--ink3)">—</td><td class="mono" style="font-weight:700">—</td>
+            <td class="mono" style="font-weight:800">1억 525만</td><td class="mono" style="font-weight:700;color:var(--ink3)">7,000만</td>
+            <td class="pos" style="font-weight:800">150%</td><td class="mono" style="font-weight:800">18%</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tbl-cap">📌 CI 목표는 6월 OKR(KR1) 기준 · 골반은 6/16 인계분으로 <strong>월말 흑자 전환 달성(+10만)</strong>, 본 목표(잔여 CI +630~675만) 대비로는 미달 · 목베개·팔꿈치 초과분이 허편케 미달분을 상쇄하며 전체 목표 초과</div>
+    </div>
+  </div>
+
+  <!-- ═══ 3. 주차별 추이 ═══ -->
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-num">03</span>
+      <span class="sec-title">주차별 추이 <small>4개 제품 합산 · 매출/공헌이익</small></span>
+    </div>
+    <div class="chart-card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px">
+        <span style="font-size:13px;font-weight:700">주간 매출 <span style="font-size:11px;color:var(--ink3);font-weight:500">(막대)</span> · 공헌이익 <span style="font-size:11px;color:var(--done);font-weight:700">(상단)</span></span>
+        <span style="font-size:11px;color:var(--ink3)">빌딩기 우상향</span>
+      </div>
+      <div class="bar-chart">
+        <div class="bar-col">
+          <div class="bar-ci mono">CI 1,492만</div>
+          <div class="bar-val mono">1.05억</div>
+          <div class="bar" style="height:65%"></div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-ci mono">CI 2,335만</div>
+          <div class="bar-val mono">1.19억</div>
+          <div class="bar" style="height:73%"></div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-ci mono">CI 2,679만</div>
+          <div class="bar-val mono">1.34억</div>
+          <div class="bar" style="height:83%"></div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-ci mono">CI 3,094만</div>
+          <div class="bar-val mono">1.62억</div>
+          <div class="bar" style="height:100%;background:linear-gradient(180deg,var(--v2),rgba(22,163,74,0.5))"></div>
+        </div>
+      </div>
+      <div class="bar-x"><span>1주</span><span>2주</span><span>3주</span><span>4주</span></div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="goal-tbl">
+        <thead>
+          <tr>
+            <th style="text-align:left">주차</th>
+            <th class="th-sub">기간</th>
+            <th class="th-sub g-rev">매출</th>
+            <th class="th-sub g-ci">공헌이익</th>
+            <th class="th-sub">공헌율</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="text-align:left;font-weight:600">1주차</td><td class="mono" style="color:var(--ink3)">6/1~6/7</td><td class="mono">1억 520만</td><td class="mono">1,492만</td><td class="mono">14%</td></tr>
+          <tr><td style="text-align:left;font-weight:600">2주차</td><td class="mono" style="color:var(--ink3)">6/8~6/14</td><td class="mono">1억 1,874만</td><td class="mono">2,335만</td><td class="mono">20%</td></tr>
+          <tr><td style="text-align:left;font-weight:600">3주차</td><td class="mono" style="color:var(--ink3)">6/15~6/21</td><td class="mono">1억 3,390만</td><td class="mono">2,679만</td><td class="mono">20%</td></tr>
+          <tr><td style="text-align:left;font-weight:600">4주차</td><td class="mono" style="color:var(--ink3)">6/22~6/28</td><td class="mono">1억 6,199만</td><td class="mono">3,094만</td><td class="mono">19%</td></tr>
+          <tr><td style="text-align:left;font-weight:600">말일</td><td class="mono" style="color:var(--ink3)">6/29~6/30</td><td class="mono">5,053만</td><td class="mono">925만</td><td class="mono">18%</td></tr>
+          <tr style="background:var(--card2)"><td style="text-align:left;font-weight:800">6월 합계</td><td class="mono" style="color:var(--ink3)">6/1~6/30</td><td class="mono" style="font-weight:800">5억 7,035만</td><td class="mono" style="font-weight:800">1억 525만</td><td class="mono" style="font-weight:800">18%</td></tr>
+        </tbody>
+      </table>
+      <div class="tbl-cap">📌 주차별 매출·공헌이익 모두 4주 연속 우상향 · 1주 대비 4주 매출 +54% · 4주차 단독 CI 3,094만으로 월 CI의 29% 창출 · 합계는 6월 전체(6/1~30) 기준</div>
+    </div>
+  </div>
+
+  <!-- ═══ 4. 매체별 성과 ═══ -->
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-num">04</span>
+      <span class="sec-title">매체 확장 성과 <small>OKR KR2 · 목표 대비 · 메타 / GFA / 구글 / SA</small></span>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-mini-card">
+        <div class="kpi-mini-label" style="color:var(--v1);font-weight:700">메타 (Meta) <span style="font-size:9.5px;font-weight:800;color:var(--done);background:var(--v2bg);padding:1px 6px;border-radius:4px;margin-left:4px">목표 달성</span></div>
+        <div class="kpi-mini-divider"></div>
+        <div style="display:flex;align-items:baseline;gap:6px"><div class="kpi-mini-val mono">177%</div><div style="font-size:11px;color:var(--ink3)">ROAS · 목표 120%↑</div></div>
+        <div style="font-size:10.5px;color:var(--ink3);margin-top:6px;line-height:1.7">광고비 2억 3,935만 / 목표 2.4억 · <strong style="color:var(--done)">집행 100%</strong><br>메인 매체 · 효율·볼륨 모두 목표 상회</div>
+      </div>
+      <div class="kpi-mini-card">
+        <div class="kpi-mini-label" style="color:var(--done);font-weight:700">GFA (네이버) <span style="font-size:9.5px;font-weight:800;color:var(--done);background:var(--v2bg);padding:1px 6px;border-radius:4px;margin-left:4px">효율 상승</span></div>
+        <div class="kpi-mini-divider"></div>
+        <div style="display:flex;align-items:baseline;gap:6px"><div class="kpi-mini-val mono">231%</div><div style="font-size:11px;color:var(--ink3)">ROAS · 5월 219%↑</div></div>
+        <div style="font-size:10.5px;color:var(--ink3);margin-top:6px;line-height:1.7">광고비 3,932만 / 목표 5,000만 · 집행 79%<br>증액(+13%) 속 ROAS 상승 — 회수 워킹</div>
+      </div>
+      <div class="kpi-mini-card">
+        <div class="kpi-mini-label" style="color:var(--warn);font-weight:700">구글 (Google) <span style="font-size:9.5px;font-weight:800;color:var(--warn);background:var(--warnbg);padding:1px 6px;border-radius:4px;margin-left:4px">미달</span></div>
+        <div class="kpi-mini-divider"></div>
+        <div style="display:flex;align-items:baseline;gap:6px"><div class="kpi-mini-val mono">87%</div><div style="font-size:11px;color:var(--ink3)">ROAS · 목표 120%↑</div></div>
+        <div style="font-size:10.5px;color:var(--ink3);margin-top:6px;line-height:1.7">광고비 1,357만 / 목표 2,400만 · <strong style="color:var(--warn)">집행 57%</strong><br>효율·집행 모두 목표 미달 · 검증 단계</div>
+      </div>
+      <div class="kpi-mini-card">
+        <div class="kpi-mini-label" style="color:var(--think);font-weight:700">SA (검색) <span style="font-size:9.5px;font-weight:800;color:var(--done);background:var(--v2bg);padding:1px 6px;border-radius:4px;margin-left:4px">효율 사수</span></div>
+        <div class="kpi-mini-divider"></div>
+        <div style="display:flex;align-items:baseline;gap:6px"><div class="kpi-mini-val mono">653%</div><div style="font-size:11px;color:var(--ink3)">ROAS · 목표 500%↑</div></div>
+        <div style="font-size:10.5px;color:var(--ink3);margin-top:6px;line-height:1.7">성과형 1,737만 / 목표 3,200만 · <strong style="color:var(--done)">목표 상회</strong><br>쇼핑검색 858% · 전환 941건 · 매출 1.13억</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-bottom:14px">
+      <table class="goal-tbl">
+        <thead>
+          <tr>
+            <th style="text-align:left">매체</th>
+            <th class="th-sub">6월 목표 광고비</th>
+            <th class="th-sub">실제 집행</th>
+            <th class="th-sub">집행률</th>
+            <th class="th-sub g-ci">ROAS</th>
+            <th class="th-sub">ROAS 목표</th>
+            <th class="th-sub" style="text-align:left">방향 · 결과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:left;font-weight:700">메타</td>
+            <td class="mono" style="color:var(--ink3)">2.4억</td><td class="mono" style="font-weight:700">2억 3,935만</td>
+            <td class="pos">100%</td><td class="mono" style="color:var(--done);font-weight:700">177%</td><td class="mono" style="color:var(--ink3)">120%↑</td>
+            <td style="text-align:left;font-size:11.5px;color:var(--done);font-weight:600">증액 · 목표 달성</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">GFA</td>
+            <td class="mono" style="color:var(--ink3)">5,000만</td><td class="mono" style="font-weight:700">3,932만</td>
+            <td style="color:var(--warn);font-weight:700">79%</td><td class="mono" style="color:var(--done);font-weight:700">231%</td><td class="mono" style="color:var(--ink3)">160%↑</td>
+            <td style="text-align:left;font-size:11.5px;color:var(--done);font-weight:600">증액 속 효율 상승 · 회수 워킹</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">구글</td>
+            <td class="mono" style="color:var(--ink3)">2,400만</td><td class="mono" style="font-weight:700">1,357만</td>
+            <td style="color:var(--warn);font-weight:700">57%</td><td class="mono" style="color:var(--block);font-weight:700">87%</td><td class="mono" style="color:var(--ink3)">120%↑</td>
+            <td style="text-align:left;font-size:11.5px;color:var(--warn);font-weight:600">검증 증액 · 효율 미달</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">SA <span style="font-size:10px;color:var(--ink3);font-weight:500">성과형</span></td>
+            <td class="mono" style="color:var(--ink3)">3,200만</td><td class="mono" style="font-weight:700">1,737만</td>
+            <td style="color:var(--warn);font-weight:700">54%</td><td class="mono" style="color:var(--done);font-weight:700">653%</td><td class="mono" style="color:var(--ink3)">500%↑</td>
+            <td style="text-align:left;font-size:11.5px;color:var(--done);font-weight:600">효율 사수 · ROAS 목표 상회</td>
+          </tr>
+          <tr style="background:var(--card2)">
+            <td style="text-align:left;font-weight:800">합계</td>
+            <td class="mono" style="font-weight:700;color:var(--ink3)">3.46억<span style="font-size:9.5px">*</span></td><td class="mono" style="font-weight:800">3.10억</td>
+            <td style="color:var(--ink2);font-weight:800">—</td><td class="mono" style="font-weight:800">—</td><td class="mono" style="color:var(--ink3)">—</td>
+            <td style="text-align:left;font-size:11px;color:var(--ink3)">*SA·카카오 포함 목표</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tbl-cap">📌 KR2 매체 확장 목표 대비 · 메타는 100% 집행+효율 달성, SA 성과형은 ROAS 653%로 목표(500%) 사수 · <strong>GFA는 광고비를 5월 대비 +13% 증액하고도 ROAS가 219%→231%로 오히려 상승하며 회수 워킹</strong> — 목표(5,000만)의 79% 집행으로 볼륨은 아직 여력 · GFA/SA 상세는 아래 심층 분석 참조</div>
+    </div>
+    <div style="font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:9px">제품별 매체 효율 (ROAS)</div>
+    <div class="tbl-wrap">
+      <table class="goal-tbl">
+        <thead>
+          <tr>
+            <th style="text-align:left">제품</th>
+            <th class="th-sub">메타 광고비</th><th class="th-sub g-ci">ROAS</th>
+            <th class="th-sub">GFA 광고비</th><th class="th-sub g-ci">ROAS</th>
+            <th class="th-sub">구글 광고비</th><th class="th-sub g-ci">ROAS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:left;font-weight:700">목베개</td>
+            <td class="mono">1억 3,533만</td><td class="mono" style="color:var(--done)">184%</td>
+            <td class="mono">1,577만</td><td class="mono" style="color:var(--done)">157%</td>
+            <td class="mono">1,009만</td><td class="mono" style="color:var(--warn)">116%</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">허편케V2</td>
+            <td class="mono">1,375만</td><td class="mono" style="color:var(--done)">309%</td>
+            <td class="mono">90만</td><td class="mono" style="color:var(--block)">10%</td>
+            <td class="mono" style="color:var(--ink3)">—</td><td class="mono" style="color:var(--ink3)">—</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">팔꿈치</td>
+            <td class="mono">4,705만</td><td class="mono" style="color:var(--done)">196%</td>
+            <td class="mono">168만</td><td class="mono" style="color:var(--block)">31%</td>
+            <td class="mono" style="color:var(--ink3)">—</td><td class="mono" style="color:var(--ink3)">—</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">골반</td>
+            <td class="mono">4,322만</td><td class="mono" style="color:var(--warn)">94%</td>
+            <td class="mono">197만</td><td class="mono" style="color:var(--ink3)">검증</td>
+            <td class="mono">348만</td><td class="mono" style="color:var(--block)">3%</td>
+          </tr>
+          <tr style="background:var(--card2)">
+            <td style="text-align:left;font-weight:800">합계</td>
+            <td class="mono" style="font-weight:800">2억 3,935만</td><td class="pos">177%</td>
+            <td class="mono" style="font-weight:800">2,032만</td><td style="color:var(--done);font-weight:700">125%</td>
+            <td class="mono" style="font-weight:800">1,357만</td><td style="color:var(--warn);font-weight:700">87%</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tbl-cap">📌 측정 아임웹 기준(GFA만 매체 기준) · 제품별 표는 일별 매체컬럼 기준이라 GFA 합계(2,032만)가 매체 전체 집계(3,932만)와 범위가 다름 · 메타가 광고비 84%로 메인이며 ROAS 177%로 목표(120%) 크게 상회 · 구글은 골반 저효율 영향으로 검증 단계</div>
+    </div>
+  </div>
+
+  <!-- ═══ 5. GFA · SA 심층 분석 ═══ -->
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-num">05</span>
+      <span class="sec-title">GFA · SA 심층 분석 <small>네이버(GFA → SA) · 수요 창출 × 수요 획득</small></span>
+    </div>
+
+    <div style="background:rgba(37,99,235,0.04);border:1px solid rgba(37,99,235,0.2);border-radius:12px;padding:18px 22px;margin-bottom:14px">
+      <div style="font-size:12px;font-weight:800;color:var(--v1);margin-bottom:12px">퍼널 관점 — 네이버는 하나의 흐름으로 맞물린다</div>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <div style="display:flex;gap:11px;align-items:baseline;font-size:12.5px;color:var(--ink2);line-height:1.6"><span style="flex-shrink:0;font-size:10px;font-weight:800;color:var(--v1);background:var(--v1bg);padding:2px 8px;border-radius:4px">GFA</span><span><strong>수요 창출</strong> — 제품을 모르는 잠재 수요에 <strong>논타겟으로 접점을 넓게</strong> 만들어 저비용 발굴·확산</span></div>
+        <div style="display:flex;gap:11px;align-items:baseline;font-size:12.5px;color:var(--ink2);line-height:1.6"><span style="flex-shrink:0;font-size:10px;font-weight:800;color:var(--think);background:var(--thinkbg);padding:2px 8px;border-radius:4px">SA</span><span><strong>수요 획득</strong> — 이미 형성된 검색 수요를 매출로 회수 (GFA ADVOOST가 확산·전환의 회수 축)</span></div>
+        <div style="display:flex;gap:11px;align-items:baseline;font-size:12.5px;color:var(--ink2);line-height:1.6"><span style="flex-shrink:0;font-size:10px;font-weight:800;color:var(--done);background:var(--v2bg);padding:2px 8px;border-radius:4px">선순환</span><span>GFA 상단 인지 확대 → SA 브랜드·제품명 검색 전환 증가 → 전체 매출 효율 동반 상승</span></div>
+      </div>
+    </div>
+
+    <div style="font-size:13px;font-weight:800;color:var(--v1);margin:8px 0 10px">GFA — 디스플레이 (자사몰) · 3채널 퍼널</div>
+    <div class="tbl-wrap" style="margin-bottom:14px">
+      <table class="goal-tbl">
+        <thead>
+          <tr>
+            <th style="text-align:left">채널</th>
+            <th class="th-sub">광고비</th>
+            <th class="th-sub">핵심 지표</th>
+            <th class="th-sub" style="text-align:left">역할</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:left;font-weight:700">숏클립 <span style="font-size:10px;color:var(--think);font-weight:700">유입</span></td>
+            <td class="mono">525만</td>
+            <td class="mono">조회 49,799 · CPV 86원</td>
+            <td style="text-align:left;font-size:11.5px;color:var(--ink2)">PA 확장으로 저비용 모수 공급 (CPV 99→86원, 13%↓)</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">피드 <span style="font-size:10px;color:var(--v1);font-weight:700">전환</span></td>
+            <td class="mono">759만</td>
+            <td class="mono">전환 258건 · CTR 0.78%</td>
+            <td style="text-align:left;font-size:11.5px;color:var(--ink2)">전환 소재 축적·검증 기반 채널</td>
+          </tr>
+          <tr style="background:var(--v2bg)">
+            <td style="text-align:left;font-weight:800">ADVOOST <span style="font-size:10px;color:var(--done);font-weight:700">매출</span></td>
+            <td class="mono" style="font-weight:700">1,864만</td>
+            <td class="mono" style="font-weight:700">ROAS 345% · 전환율 9.62%</td>
+            <td style="text-align:left;font-size:11.5px;color:var(--ink2)">AI 자동 확산 전환 엔진 · 노출 210만 도달</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tbl-cap">📌 <strong>메커니즘:</strong> 숏클립 PA가 저비용으로 넓힌 모수·조회 시그널 → ADVOOST AI가 학습해 여러 지면 자동 확산 → 전환·매출 회수 · 논타겟 접점 확대가 핵심 워킹 전략 · 숏클립은 고효율 소재 이식도 가능하나 <strong>핵심 훅의 심사 반려가 많아 PA 접근이 유효</strong> · <strong>7월은 PA를 더 뾰족하게 잡고 네이버 크리에이터 협업으로 확장</strong> 필요 · 본 표는 자사몰 GFA 3채널(피드+숏클립+ADVOOST) 3,147만 기준이며, 스토어 등 포함 GFA 매체 전체는 6월 3,932만(ROAS 231%) 규모</div>
+    </div>
+
+    <div style="font-size:13px;font-weight:800;color:var(--think);margin:18px 0 10px">네이버 SA — 검색광고</div>
+    <div class="tbl-wrap">
+      <table class="goal-tbl">
+        <thead>
+          <tr>
+            <th style="text-align:left">캠페인 유형</th>
+            <th class="th-sub">광고비</th>
+            <th class="th-sub">전환</th>
+            <th class="th-sub g-rev">매출</th>
+            <th class="th-sub g-ci">ROAS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:left;font-weight:700">쇼핑검색</td>
+            <td class="mono">969만</td><td class="mono">622</td><td class="mono">8,314만</td>
+            <td class="mono" style="color:var(--done);font-weight:700">858%</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">파워링크</td>
+            <td class="mono">768만</td><td class="mono">319</td><td class="mono">3,021만</td>
+            <td class="mono" style="color:var(--done);font-weight:700">393%</td>
+          </tr>
+          <tr style="background:var(--v2bg)">
+            <td style="text-align:left;font-weight:800">성과형 합계</td>
+            <td class="mono" style="font-weight:700">1,737만</td><td class="mono" style="font-weight:700">941</td><td class="mono" style="font-weight:700">1억 1,335만</td>
+            <td class="mono" style="color:var(--done);font-weight:800">653%</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">브랜드검색 <span style="font-size:10px;color:var(--ink3);font-weight:500">정액제</span></td>
+            <td class="mono" style="color:var(--ink3)">0원</td><td class="mono">1,560</td><td class="mono">1억 3,128만</td>
+            <td class="mono" style="color:var(--ink3)">CVR 15%</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tbl-cap">📌 성과형(쇼핑+파워링크) ROAS 653%로 <strong>KR2 목표(500%↑) 사수</strong> · 쇼핑검색이 858%로 최고 효율 · 브랜드검색은 정액제로 비용 0 표기, CVR 15%(성과형의 2배)로 브랜드 수요 고효율 회수 · 정액제는 ROAS 왜곡 방지 위해 분리 집계</div>
+    </div>
+  </div>
+
+  <!-- ═══ 6. 메타 성공 요인 ═══ -->
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-num">06</span>
+      <span class="sec-title">메타 성공 요인 <small>ROAS 177% · 목표 초과의 배경</small></span>
+    </div>
+
+    <div class="next-grid" style="margin-bottom:14px">
+      <div class="next-card">
+        <h4><span class="chip" style="background:var(--v1bg);color:var(--v1)">CONTENT</span> 소구점·콘텐츠 전략 운영</h4>
+        <ul class="next-list">
+          <li><strong>소구점 확장이 워킹</strong> — 하나의 킬콘 의존이 아닌 소구점 확장 구조로 운영</li>
+          <li>기존 고효율 방식을 벗어난 시도 — <strong>감성톤 소재</strong> 등 새 스타일 발굴</li>
+          <li>제품별 소구점·스타일 <strong>변주</strong>, 무조건 고효율 이식 지양</li>
+          <li>예) 목베개 감성톤 → 팔꿈치엔 <strong>남성·스포츠·통증(엘보) 결합</strong> 가설을 세우고 접근</li>
+        </ul>
+      </div>
+      <div class="next-card">
+        <h4><span class="chip" style="background:var(--v2bg);color:var(--done)">OPERATION</span> 캠페인 운영 방식 변화</h4>
+        <ul class="next-list">
+          <li>기존: 고효율 캠페인 내 소재 등록 → 비딩 → 소거법 운영</li>
+          <li>변경: <strong>신규 캠페인 등록 → 빠른 예산 테스트</strong></li>
+          <li>예산 비중 못 받은 소재는 <strong>새로 등록해 재시도</strong></li>
+          <li><strong>일 단위 흐름·추이</strong>를 보며 소재 디벨롭 (이미지·단컷)</li>
+        </ul>
+      </div>
+    </div>
+    <div style="background:var(--v2bg);border:1px solid rgba(22,163,74,0.25);border-radius:12px;padding:16px 20px">
+      <div class="ins-title" style="color:var(--done);margin-bottom:10px">요약</div>
+      <ul class="ins-list">
+        <li>킬콘텐츠 단일 의존에서 벗어나 <strong>소구점을 전략적으로 확장</strong>하고, 제품 특성에 맞는 가설 기반 변주(고효율 무단 이식 지양)를 병행</li>
+        <li>운영도 소거법 중심에서 <strong>신규 캠페인 · 빠른 예산 테스트 · 일 단위 디벨롭</strong> 구조로 전환한 것이 메타 <span class="hl">ROAS 177%(목표 120% 초과)</span>의 배경</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══ 5. 인사이트 ═══ -->
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-num">07</span>
+      <span class="sec-title">6월 인사이트</span>
+    </div>
+    <div class="insight">
+      <div class="insight-row">
+        <div class="ins-icon" style="background:var(--done)">1</div>
+        <div class="ins-body">
+          <div class="ins-title">🎉 공헌이익 목표 150% 초과 — 빌딩기 목표선 돌파</div>
+          <ul class="ins-list">
+            <li>CI 목표 7,000만 대비 <span class="hl">1억 525만 달성</span></li>
+            <li>팀 최소선(4,250만)을 크게 넘고 목표선(8,500만)까지 넘어섬</li>
+            <li>매출·공헌이익 모두 주차별 계단식 상승 — 7월 본격화의 발판 확보</li>
+            <li class="sub">다만 <strong>광고 예산 확장 시 효율이 무너지는 현상</strong>을 잡는 것이 과제</li>
+          </ul>
+        </div>
+      </div>
+      <div class="insight-row">
+        <div class="ins-icon" style="background:var(--v1)">2</div>
+        <div class="ins-body">
+          <div class="ins-title">팔꿈치 신제품 부스팅 전략이 워킹 — 전체 CI 견인</div>
+          <ul class="ins-list">
+            <li>팔꿈치 CI <span class="hl">2,524만(목표 280%)</span>로 스트레치 목표 크게 상회</li>
+            <li>남성·스포츠·통증(엘보) 소구 중심의 <strong>신제품 부스팅 전략이 핵심 성공 요인</strong></li>
+            <li>목베개도 <span class="hl">7,386만(154%)</span> 초과 — 두 제품 초과분이 허편케 미달을 상쇄</li>
+            <li class="sub"><strong>7~8월 매출 피크업 시기</strong>에 팔꿈치 부스팅 모멘텀을 이어가는 것이 관건</li>
+          </ul>
+        </div>
+      </div>
+      <div class="insight-row">
+        <div class="ins-icon" style="background:var(--warn)">3</div>
+        <div class="ins-body">
+          <div class="ins-title">허편케V2는 공격 목표 대비 미달 — 볼륨이 과제</div>
+          <ul class="ins-list">
+            <li>매출 4,467만으로 목표(1.5억) 30% · CI 606만(40%)에 그침</li>
+            <li>다만 메타 단독 <span class="hl">ROAS 309%</span>로 효율 자체는 최상위</li>
+            <li class="sub">소재·예산 확대로 <strong>볼륨을 키우는 것</strong>이 7월 핵심</li>
+          </ul>
+        </div>
+      </div>
+      <div class="insight-row">
+        <div class="ins-icon" style="background:var(--done)">4</div>
+        <div class="ins-body">
+          <div class="ins-title">골반은 흑자 전환에 성공하며 마감</div>
+          <ul class="ins-list">
+            <li>6/16 인계 후 절반 운영으로 CI <span class="hl">+10만 흑자 전환</span> (BEP 돌파)</li>
+            <li>인계 초반 적자(1주 -375만)를 후반부 흑자로 메워 6월 전체를 흑자로 마감 — 다만 목표(+652만)에는 미달</li>
+            <li class="sub">7월 정식 편성 시 <strong>흑자 폭 확대·볼륨 본격화</strong>가 다음 과제</li>
+          </ul>
+        </div>
+      </div>
+      <div class="insight-row">
+        <div class="ins-icon" style="background:var(--done)">5</div>
+        <div class="ins-body">
+          <div class="ins-title">매체 확장(KR2) — 증액 속 효율 회수가 워킹</div>
+          <ul class="ins-list">
+            <li>메타 100% 집행 + ROAS 177%, <span class="hl">SA 성과형 ROAS 653%로 목표(500%) 사수</span></li>
+            <li><strong>GFA는 광고비를 5월 대비 +13% 늘린 3,932만 규모에도 ROAS가 219%→231%로 오히려 상승</strong> — 증액하며 효율까지 끌어올린 회수 워킹</li>
+            <li>숏클립 PA→ADVOOST 퍼널이 저비용 유입을 매출로 회수하는 구조가 작동</li>
+            <li class="sub">목표(5,000만)의 79% 집행으로 <strong>볼륨 여력은 아직 남음</strong> — 7월 확대 여지</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 8. 7월 방향 ═══ -->
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-num">08</span>
+      <span class="sec-title">7월 운영 방향 <small>방향성 · SA 강화 · 공통 실행 지표</small></span>
+    </div>
+
+    <div class="next-grid" style="margin-bottom:14px">
+      <div class="next-card">
+        <h4><span class="chip" style="background:var(--v2bg);color:var(--done)">SCALE</span> 팔꿈치 부스팅 · 피크업 활용</h4>
+        <ul class="next-list">
+          <li><strong>팔꿈치 신제품 부스팅</strong> 모멘텀 지속 — 280% 달성의 남성·스포츠·엘보 소구 구조 확대</li>
+          <li><strong>7~8월 매출 피크업 시기</strong>를 겨냥해 팔꿈치·목베개 검증 효율을 볼륨으로 전환</li>
+          <li>메타 ROAS 177% 기조 유지하며 <strong>주 단위 증액</strong> 지속</li>
+          <li>고효율 소재(ROAS 160%↑) 발굴을 매체 운영 베이스로 정착</li>
+        </ul>
+      </div>
+      <div class="next-card">
+        <h4><span class="chip" style="background:var(--warnbg);color:var(--warn)">RECOVER</span> 미달 정상화 · 볼륨 확대</h4>
+        <ul class="next-list">
+          <li><strong>허편케V2</strong> 309% 효율을 볼륨으로 전환 — 소재·예산 공격적 확대</li>
+          <li><strong>골반</strong> 7월 정식 편성 · 흑자 구조 완성이 최우선 과제</li>
+          <li><strong>GFA</strong> 증액 속 ROAS 231% 회수 워킹 유지 — 논타겟 접점 확대와 PA 뾰족화·네이버 크리에이터 협업으로 남은 볼륨 여력(목표 79%) 채우기</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SA 운영 강화 배너 -->
+    <div style="background:var(--thinkbg);border:1px solid rgba(124,58,237,0.25);border-radius:12px;padding:18px 22px;margin-bottom:14px">
+      <h4 style="font-size:13px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px"><span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:5px;background:var(--think);color:#fff">SA 강화</span> 검색광고 운영 집중</h4>
+      <ul class="ins-list">
+        <li>6월은 <strong>DA(디스플레이) 매체 운영 집중</strong>으로 SA 운영이 다소 미흡</li>
+        <li>7월은 <strong>도현·익환이 SA 운영에 집중</strong> — 각 담당 제품에 한해 진행</li>
+        <li>허편케V2(ROAS 2,281%)·골반(956%) 등 <strong>고ROAS 제품군 성과형 예산 상향</strong></li>
+      </ul>
+    </div>
+
+    <!-- 공통 7월 실행 지표 -->
+    <div style="font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:9px">공통 7월 실행 지표 <span style="font-weight:500;color:var(--ink3)">· PA·콘텐츠 운영 기준</span></div>
+    <div class="tbl-wrap">
+      <table class="goal-tbl">
+        <thead>
+          <tr>
+            <th style="text-align:left">항목</th>
+            <th class="th-sub">7월 목표</th>
+            <th class="th-sub" style="text-align:left">기준</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:left;font-weight:700">PA 실행</td>
+            <td class="mono" style="font-weight:700">50인</td>
+            <td style="text-align:left;font-size:12px;color:var(--ink2)">도현+찬희 + 대행사 확장 소싱</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">킬콘 발굴</td>
+            <td class="mono" style="font-weight:700">10개↑</td>
+            <td style="text-align:left;font-size:12px;color:var(--ink2)">ROAS ≥ 150% & 누적광고비 ≥ 450만</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">PPL / 공구</td>
+            <td class="mono" style="font-weight:700">4건↑</td>
+            <td style="text-align:left;font-size:12px;color:var(--ink2)">목·팔·골·허 각 1건 필수</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">콘텐츠 협업</td>
+            <td class="mono" style="font-weight:700">VI 12 / RVI 40</td>
+            <td style="text-align:left;font-size:12px;color:var(--ink2)">RVI = PA 결합 (스크립트·플로우 필수)</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">신규 소구점</td>
+            <td class="mono" style="font-weight:700">제품별 월 2건↑</td>
+            <td style="text-align:left;font-size:12px;color:var(--ink2)">효율 만들기</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;font-weight:700">인당 킬콘</td>
+            <td class="mono" style="font-weight:700">월 3개↑</td>
+            <td style="text-align:left;font-size:12px;color:var(--ink2)">콘마 기준</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tbl-cap">📌 1차 수립 기준 · PA/콘텐츠 활동량이 아닌 결과 기여(킬콘 = ROAS 150%↑ & 누적광고비 450만↑ 발굴 소재) 중심 운영</div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-size:11px;color:var(--ink3);line-height:1.7">
+    슬룸 마케팅 1팀 · 6월 월간 결산 보고 · 2026. 06. 01 – 06. 30 · 빌딩기<br>
+    공헌이익/매출 실측 기준 · 매체 측정 아임웹 기준(GFA만 매체 기준) · 전 지표 6월 전체(6/1~30) 기준
+  </div>
+</div>
+</body>
+</html>
